@@ -34,6 +34,7 @@ yarn-error.log*
 
 # deployment
 .vercel
+.firebase/
 
 # typescript
 *.tsbuildinfo

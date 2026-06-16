@@ -8,7 +8,7 @@ service cloud.firestore {
 
     function allowedUser() {
       return signedIn()
-        && request.auth.token.email == "REPLACE_WITH_YOUR_ALLOWED_EMAIL";
+        && request.auth.token.email == "mrclarkj82@gmail.com";
     }
 
     function ownsUserDocument(userId) {

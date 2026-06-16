@@ -18,9 +18,9 @@ This Phase 1 app is a private dashboard shell for one Google account. It include
    cp .env.local.example .env.local
    ```
 
-3. Fill in `NEXT_PUBLIC_FIREBASE_API_KEY` in `.env.local`.
+3. Confirm the Firebase web app values are present in `.env.local`.
 
-4. Fill in `NEXT_PUBLIC_ALLOWED_USER_EMAIL` with the Google account email that should be allowed into the app.
+4. Confirm `NEXT_PUBLIC_ALLOWED_USER_EMAIL` is set to `mrclarkj82@gmail.com`.
 
 5. Start the app:
 
@@ -32,11 +32,19 @@ This Phase 1 app is a private dashboard shell for one Google account. It include
 
 - Enable Google sign-in in Firebase Authentication.
 - Add `localhost` to Firebase authorized domains if needed.
-- Replace `REPLACE_WITH_YOUR_ALLOWED_EMAIL` in `firestore.rules` with your actual Google login email before deploying rules.
+- Confirm `firestore.rules` allows only `mrclarkj82@gmail.com`.
 - Deploy Firestore rules.
 - Deploy the app later if desired.
 
 The frontend allowlist is not enough by itself. Firestore rules must be deployed so denied users cannot read or write app data. Never use permissive rules such as `allow read, write: if true`.
+
+## GitHub Pages Deployment
+
+This repo includes a GitHub Actions workflow for GitHub Pages. The workflow uses the Firebase web app config and sets the only allowed frontend user to `mrclarkj82@gmail.com`.
+
+In Firebase Authentication, add `mrclarkj82.github.io` to authorized domains for Google sign-in.
+
+If the repository has never used Pages before, set Pages to deploy from GitHub Actions in the repository settings.
 
 ## Phase 1 Status
 

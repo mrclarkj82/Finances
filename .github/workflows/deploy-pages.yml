@@ -1,0 +1,66 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_PAGES: "true"
+      NEXT_PUBLIC_FIREBASE_API_KEY: "AIzaSyBrtPOvsq-ccWNQevnndV2Kxb16hff8W9g"
+      NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: "finances-e5317.firebaseapp.com"
+      NEXT_PUBLIC_FIREBASE_PROJECT_ID: "finances-e5317"
+      NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET: "finances-e5317.firebasestorage.app"
+      NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID: "906520506595"
+      NEXT_PUBLIC_FIREBASE_APP_ID: "1:906520506595:web:87f008c90d3c59a41795d6"
+      NEXT_PUBLIC_ALLOWED_USER_EMAIL: "mrclarkj82@gmail.com"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build static app
+        run: npm run build
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./out
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
