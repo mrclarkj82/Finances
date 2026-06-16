@@ -2,17 +2,22 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
+    // These rules are intentionally strict for a personal-use app.
+    // If this account changes, replace the hardcoded email before deploying.
+    // In templates, use REPLACE_WITH_ALLOWED_EMAIL and replace it before deploy.
+    // Never use `allow read, write: if true` in production.
     function signedIn() {
       return request.auth != null;
     }
 
-    function allowedUser() {
+    function hasAllowedEmail() {
       return signedIn()
+        && request.auth.token.email != null
         && request.auth.token.email == "mrclarkj82@gmail.com";
     }
 
     function ownsUserDocument(userId) {
-      return allowedUser()
+      return hasAllowedEmail()
         && request.auth.uid == userId;
     }
 
@@ -22,6 +27,17 @@ service cloud.firestore {
       match /{document=**} {
         allow read, create, update, delete: if ownsUserDocument(userId);
       }
+    }
+
+    // Reserved for future backend-only Plaid tokens. Client reads and writes
+    // must stay denied even after Plaid is added in a later phase.
+    match /plaidItemsPrivate/{itemId} {
+      allow read, write: if false;
+    }
+
+    // Reserved for future backend/server-only secrets. Do not store client data here.
+    match /secrets/{secretId} {
+      allow read, write: if false;
     }
 
     match /{document=**} {

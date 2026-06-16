@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "firebase:deploy:rules": "npx firebase-tools@latest deploy --only firestore:rules --project finances-e5317",
+    "firebase:deploy:hosting": "npx firebase-tools@latest deploy --only hosting --project finances-e5317"
   },
   "dependencies": {
     "firebase": "12.15.0",

@@ -18,8 +18,10 @@ import {
   type ReactNode,
 } from "react";
 
+import { isAllowedEmail } from "@/lib/auth";
+import { allowedUserEmail } from "@/lib/env";
 import { createOrUpdateUserProfile } from "@/lib/firestore";
-import { allowedUserEmail, auth } from "@/lib/firebase";
+import { auth } from "@/lib/firebase";
 
 type AuthContextValue = {
   user: User | null;
@@ -33,9 +35,6 @@ type AuthContextValue = {
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
-const normalizeEmail = (email: string | null | undefined): string =>
-  email?.trim().toLowerCase() ?? "";
-
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
@@ -43,7 +42,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const syncedProfileUidRef = useRef<string | null>(null);
 
   const isAllowedUser = useMemo(() => {
-    return normalizeEmail(user?.email) === normalizeEmail(allowedUserEmail);
+    return isAllowedEmail(user?.email);
   }, [user]);
 
   useEffect(() => {

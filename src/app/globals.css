@@ -534,6 +534,49 @@ th:last-child {
   padding: 24px;
 }
 
+.security-status-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
+  margin-bottom: 8px;
+}
+
+.security-status-heading h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.status-badge {
+  flex: 0 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 0.82rem;
+  font-weight: 850;
+  padding: 8px 12px;
+}
+
+.warning-stack {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0 8px;
+}
+
+.warning-card {
+  border: 1px solid #f4c46a;
+  border-radius: 8px;
+  background: var(--warning-soft);
+  color: var(--warning);
+  font-weight: 750;
+  line-height: 1.5;
+  margin: 0;
+  padding: 12px 14px;
+}
+
 .assistant-panel p {
   margin: 0 0 22px;
   color: var(--muted);
@@ -631,6 +674,7 @@ th:last-child {
   }
 
   .panel-heading,
+  .security-status-heading,
   .net-worth-row,
   .settings-panel dl div {
     align-items: flex-start;

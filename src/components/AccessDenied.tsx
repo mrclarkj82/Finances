@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import { useAuth } from "@/context/AuthContext";
+import { isAllowedUserEmailConfigured } from "@/lib/env";
 
 export function AccessDenied() {
   const { user, allowedUserEmail, logout } = useAuth();
@@ -21,7 +22,11 @@ export function AccessDenied() {
         <h1>This Google account is not allowed.</h1>
         <p>
           Signed in as <strong>{user?.email ?? "unknown account"}</strong>. This
-          personal app only allows <strong>{allowedUserEmail}</strong>.
+          personal app only allows{" "}
+          <strong>
+            {isAllowedUserEmailConfigured ? allowedUserEmail : "no configured account"}
+          </strong>
+          .
         </p>
         <button className="primary-button" onClick={handleLogout} disabled={isSigningOut}>
           {isSigningOut ? "Signing out..." : "Sign out"}
