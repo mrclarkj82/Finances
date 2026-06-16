@@ -6,7 +6,7 @@ export default function AccountsPage() {
     <>
       <PageHeader
         title="Accounts"
-        description="Plaid integration will be added in Phase 2."
+        description="Plaid integration will be added in a future phase after the backend foundation is stable."
       />
 
       <section className="card-grid" aria-label="Mock accounts">

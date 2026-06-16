@@ -1,9 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { PageHeader } from "@/components/PageHeader";
 import { useAuth } from "@/context/AuthContext";
+import {
+  fetchBackendStatus,
+  runBackendHealthCheck,
+  type BackendStatus,
+  type HealthCheckResult,
+} from "@/lib/backendFunctions";
 import {
   firebaseProjectId,
   isAllowedUserEmailConfigured,
@@ -13,6 +19,11 @@ import {
 export default function SettingsPage() {
   const { user, allowedUserEmail, isAllowedUser, logout } = useAuth();
   const [isSigningOut, setIsSigningOut] = useState(false);
+  const [backendStatus, setBackendStatus] = useState<BackendStatus | null>(null);
+  const [backendError, setBackendError] = useState<string | null>(null);
+  const [isLoadingBackendStatus, setIsLoadingBackendStatus] = useState(false);
+  const [healthCheckResult, setHealthCheckResult] = useState<HealthCheckResult | null>(null);
+  const [isRunningHealthCheck, setIsRunningHealthCheck] = useState(false);
   const warnings = [
     !isAllowedUserEmailConfigured
       ? "Allowed user email is missing. No account should be allowed into protected pages."
@@ -29,6 +40,79 @@ export default function SettingsPage() {
     setIsSigningOut(true);
     await logout();
     setIsSigningOut(false);
+  };
+
+  const refreshBackendStatus = async () => {
+    if (!user || !isAllowedUser) {
+      setBackendStatus(null);
+      setBackendError(null);
+      return;
+    }
+
+    setIsLoadingBackendStatus(true);
+    setBackendError(null);
+
+    try {
+      const status = await fetchBackendStatus();
+      setBackendStatus(status);
+    } catch {
+      setBackendStatus(null);
+      setBackendError("Backend functions are not reachable for this signed-in account.");
+    } finally {
+      setIsLoadingBackendStatus(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!user || !isAllowedUser) {
+      return;
+    }
+
+    let isCurrent = true;
+
+    const loadBackendStatus = async () => {
+      setIsLoadingBackendStatus(true);
+      setBackendError(null);
+
+      try {
+        const status = await fetchBackendStatus();
+
+        if (isCurrent) {
+          setBackendStatus(status);
+        }
+      } catch {
+        if (isCurrent) {
+          setBackendStatus(null);
+          setBackendError("Backend functions are not reachable for this signed-in account.");
+        }
+      } finally {
+        if (isCurrent) {
+          setIsLoadingBackendStatus(false);
+        }
+      }
+    };
+
+    void loadBackendStatus();
+
+    return () => {
+      isCurrent = false;
+    };
+  }, [isAllowedUser, user]);
+
+  const handleHealthCheck = async () => {
+    setIsRunningHealthCheck(true);
+    setBackendError(null);
+
+    try {
+      const result = await runBackendHealthCheck();
+      setHealthCheckResult(result);
+      await refreshBackendStatus();
+    } catch {
+      setHealthCheckResult(null);
+      setBackendError("Health check failed for this signed-in account.");
+    } finally {
+      setIsRunningHealthCheck(false);
+    }
   };
 
   return (
@@ -93,17 +177,81 @@ export default function SettingsPage() {
           </div>
           <div>
             <dt>Plaid status</dt>
-            <dd>Not connected - planned for Phase 2</dd>
+            <dd>Not connected - planned for a future phase</dd>
           </div>
           <div>
             <dt>OpenAI status</dt>
-            <dd>Not connected - planned for later phase</dd>
+            <dd>Not connected - optional later, not core</dd>
           </div>
         </dl>
 
         <button className="primary-button" disabled={isSigningOut} onClick={handleLogout}>
           {isSigningOut ? "Signing out..." : "Sign out"}
         </button>
+      </section>
+
+      <section className="settings-panel">
+        <div className="security-status-heading">
+          <div>
+            <p className="eyebrow">Backend Status</p>
+            <h2>Firebase Functions</h2>
+          </div>
+          <span className="status-badge">{backendStatus?.ok ? "Reachable" : "Not verified"}</span>
+        </div>
+
+        {backendError ? <p className="warning-card">{backendError}</p> : null}
+
+        <dl>
+          <div>
+            <dt>Backend reachable</dt>
+            <dd>{isLoadingBackendStatus ? "Checking..." : backendStatus?.ok ? "Yes" : "No"}</dd>
+          </div>
+          <div>
+            <dt>App mode</dt>
+            <dd>{backendStatus?.appMode === "personal" ? "Personal" : "Unknown"}</dd>
+          </div>
+          <div>
+            <dt>Allowed user configured</dt>
+            <dd>{backendStatus?.allowedUserEmailConfigured ? "Yes" : "No"}</dd>
+          </div>
+          <div>
+            <dt>Default debt-free months</dt>
+            <dd>{backendStatus?.defaultDebtFreeMonths ?? "Unknown"}</dd>
+          </div>
+          <div>
+            <dt>Plaid enabled</dt>
+            <dd>{backendStatus?.plaidEnabled ? "Yes" : "No"}</dd>
+          </div>
+          <div>
+            <dt>OpenAI enabled</dt>
+            <dd>{backendStatus?.openAiEnabled ? "Yes" : "No"}</dd>
+          </div>
+          <div>
+            <dt>AI assistant enabled</dt>
+            <dd>{backendStatus?.aiAssistantEnabled ? "Yes" : "No"}</dd>
+          </div>
+          <div>
+            <dt>Last backend timestamp</dt>
+            <dd>{backendStatus?.timestamp ?? healthCheckResult?.timestamp ?? "Not available"}</dd>
+          </div>
+        </dl>
+
+        <div className="button-row">
+          <button
+            className="primary-button"
+            disabled={!user || !isAllowedUser || isRunningHealthCheck}
+            onClick={handleHealthCheck}
+          >
+            {isRunningHealthCheck ? "Checking..." : "Run health check"}
+          </button>
+          <button
+            className="secondary-button"
+            disabled={!user || !isAllowedUser || isLoadingBackendStatus}
+            onClick={refreshBackendStatus}
+          >
+            Refresh status
+          </button>
+        </div>
       </section>
     </>
   );

@@ -7,6 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "functions:install": "npm --prefix functions install",
+    "functions:build": "npm --prefix functions run build",
+    "firebase:deploy:functions": "npx firebase-tools@latest deploy --only functions --project finances-e5317",
     "firebase:deploy:rules": "npx firebase-tools@latest deploy --only firestore:rules --project finances-e5317",
     "firebase:deploy:hosting": "npx firebase-tools@latest deploy --only hosting --project finances-e5317"
   },

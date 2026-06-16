@@ -11,7 +11,7 @@ export default function NetWorthPage() {
     <>
       <PageHeader
         title="Net Worth"
-        description="Real balances will come from Plaid in Phase 2 after secure data sync is complete."
+        description="Real balances will come from Plaid in a future phase after secure data sync is complete."
       />
 
       <section className="net-worth-panel">

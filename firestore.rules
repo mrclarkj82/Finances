@@ -35,6 +35,11 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
+    // Reserved for backend-only planning and integration metadata.
+    match /backendPrivate/{docId} {
+      allow read, write: if false;
+    }
+
     // Reserved for future backend/server-only secrets. Do not store client data here.
     match /secrets/{secretId} {
       allow read, write: if false;

@@ -534,6 +534,11 @@ th:last-child {
   padding: 24px;
 }
 
+.settings-panel + .settings-panel,
+.plan-preview-panel + .dashboard-grid {
+  margin-top: 16px;
+}
+
 .security-status-heading {
   display: flex;
   align-items: center;
@@ -577,6 +582,12 @@ th:last-child {
   padding: 12px 14px;
 }
 
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 .assistant-panel p {
   margin: 0 0 22px;
   color: var(--muted);
@@ -616,14 +627,52 @@ th:last-child {
 }
 
 .settings-panel dt,
-.settings-panel dd {
+.settings-panel dd,
+.compact-stat-list dt,
+.compact-stat-list dd {
   margin: 0;
 }
 
-.settings-panel dd {
+.settings-panel dd,
+.compact-stat-list dd {
   min-width: 0;
   overflow-wrap: anywhere;
   text-align: right;
+}
+
+.compact-stat-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.compact-stat-list div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+.compact-stat-list div:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.compact-stat-list dt {
+  color: var(--muted);
+  font-weight: 750;
+}
+
+.compact-stat-list dd {
+  font-weight: 850;
+}
+
+.panel-copy {
+  margin: 0 0 14px;
+  color: var(--muted);
+  line-height: 1.6;
 }
 
 @media (max-width: 980px) {
@@ -676,12 +725,14 @@ th:last-child {
   .panel-heading,
   .security-status-heading,
   .net-worth-row,
-  .settings-panel dl div {
+  .settings-panel dl div,
+  .compact-stat-list div {
     align-items: flex-start;
     flex-direction: column;
   }
 
-  .settings-panel dd {
+  .settings-panel dd,
+  .compact-stat-list dd {
     text-align: left;
   }
 

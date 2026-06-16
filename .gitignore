@@ -1,5 +1,6 @@
 # dependencies
 /node_modules
+functions/node_modules/
 /.pnp
 .pnp.*
 .yarn/*
@@ -31,6 +32,11 @@ yarn-error.log*
 # env files
 .env*
 !.env.local.example
+!functions/.env.example
+functions/.env
+functions/.env.local
+functions/.secret.local
+functions/lib/
 
 # deployment
 .vercel

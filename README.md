@@ -115,13 +115,99 @@ If the repository has never used Pages before, set Pages to deploy from GitHub A
 
 Firebase web config values are public client configuration, not backend secrets. Security still depends on Firebase Authentication, App Check, and Firestore rules. Plaid access tokens and OpenAI API keys must only live in backend/server environments in future phases.
 
-## Phase 2 Preview
+## Phase 2 - Firebase Functions Backend Foundation
 
-- Add Plaid Link.
-- Store Plaid access tokens only in a backend or secure server environment.
-- Sync accounts and transactions.
-- Add transaction summaries.
-- Add recurring bill detection.
+This phase adds a secure backend foundation for deterministic personal finance planning:
+
+- Firebase Functions with TypeScript.
+- Firebase Admin SDK.
+- Allowed-user backend guard for callable functions.
+- Plan settings stored under `users/{uid}/settings/plan`.
+- Deterministic cash-flow calculations.
+- Deterministic safe-to-spend calculations.
+- Deterministic debt payoff calculations.
+- A protected plan preview page using sample data.
+- No Plaid yet.
+- No OpenAI.
+- No AI assistant backend.
+
+### Local Functions Setup
+
+1. Install frontend dependencies:
+
+   ```bash
+   npm install
+   ```
+
+2. Install backend dependencies:
+
+   ```bash
+   npm run functions:install
+   ```
+
+3. Copy the backend environment example:
+
+   ```bash
+   cp functions/.env.example functions/.env
+   ```
+
+4. Set backend environment values:
+
+   ```bash
+   ALLOWED_USER_EMAIL=mrclarkj82@gmail.com
+   APP_MODE=personal
+   DEFAULT_DEBT_FREE_MONTHS=24
+   ```
+
+5. Run the frontend:
+
+   ```bash
+   npm run dev
+   ```
+
+6. Build or run Functions locally:
+
+   ```bash
+   npm run functions:build
+   npm --prefix functions run serve
+   ```
+
+Backend Functions use `ALLOWED_USER_EMAIL`, not `NEXT_PUBLIC_ALLOWED_USER_EMAIL`. Do not commit `functions/.env`, `functions/.env.local`, or `functions/.secret.local`.
+
+### Phase 2 Deploy Commands
+
+```bash
+firebase deploy --only functions --project finances-e5317
+firebase deploy --only firestore:rules --project finances-e5317
+firebase deploy --only hosting --project finances-e5317
+```
+
+Equivalent npm scripts are available:
+
+```bash
+npm run firebase:deploy:functions
+npm run firebase:deploy:rules
+npm run firebase:deploy:hosting
+```
+
+### Phase 2 Testing Checklist
+
+- Allowed user can call `healthCheck`.
+- Denied user cannot call `healthCheck`.
+- Settings page shows backend reachable after Functions are deployed.
+- Plan Preview page returns deterministic cash-flow, safe-to-spend, and debt payoff results.
+- Firestore rules are still strict and deny by default.
+- `plaidItemsPrivate`, `backendPrivate`, and `secrets` remain client-denied.
+- No Plaid, OpenAI, Stripe, subscriptions, or public onboarding dependencies were added.
+
+### Future Phases
+
+- Phase 3: Plaid Sandbox connection.
+- Phase 4: Plaid account and transaction sync.
+- Phase 5: Transaction classification and monthly summaries.
+- Phase 6: Monthly Plan Engine UI.
+- Phase 7: Debt Payoff UI.
+- OpenAI is optional later, not core.
 
 ## Security Notes
 

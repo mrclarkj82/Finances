@@ -15,5 +15,10 @@ Run this checklist before adding real financial data.
 11. Try reading or writing outside `users/{myUid}` using the emulator or test console.
 12. Confirm access is denied.
 13. Confirm the Settings page shows safe security status.
-14. Confirm no secrets appear in browser devtools source or console.
-15. Confirm the app still builds.
+14. Confirm the Settings page backend section shows Functions reachable after deploy.
+15. Confirm the allowed user can run the backend health check.
+16. Confirm a denied user cannot run the backend health check.
+17. Confirm `/plan-preview` returns deterministic sample results for the allowed user.
+18. Confirm `plaidItemsPrivate`, `backendPrivate`, and `secrets` cannot be read or written from the browser.
+19. Confirm no secrets appear in browser devtools source or console.
+20. Confirm the app still builds.

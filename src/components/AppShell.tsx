@@ -8,11 +8,11 @@ import { useAuth } from "@/context/AuthContext";
 
 const navItems = [
   { href: "/dashboard", label: "Dashboard" },
+  { href: "/plan-preview", label: "Plan Preview" },
   { href: "/accounts", label: "Accounts" },
   { href: "/transactions", label: "Transactions" },
   { href: "/recurring", label: "Recurring" },
   { href: "/net-worth", label: "Net Worth" },
-  { href: "/ai-assistant", label: "AI Assistant" },
   { href: "/settings", label: "Settings" },
 ];
 

@@ -23,7 +23,7 @@ export default function AiAssistantPage() {
         <input
           disabled
           id="disabled-chat"
-          placeholder="AI assistant disabled for Phase 1"
+          placeholder="AI assistant disabled"
           type="text"
         />
         <div>
