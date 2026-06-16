@@ -1,0 +1,648 @@
+:root {
+  --background: #f5f7f6;
+  --surface: #ffffff;
+  --surface-muted: #edf3f1;
+  --text: #17211f;
+  --muted: #62736e;
+  --line: #d8e1de;
+  --accent: #0f766e;
+  --accent-strong: #115e59;
+  --accent-soft: #d9f3ef;
+  --warning: #9a5b08;
+  --warning-soft: #fff2d6;
+  --positive: #057a55;
+  --positive-soft: #dcf8ee;
+  --negative: #b42318;
+  --shadow: 0 18px 50px rgba(23, 33, 31, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled {
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+
+.auth-page,
+.full-page-status {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.auth-panel,
+.status-panel {
+  width: min(100%, 440px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  padding: 32px;
+}
+
+.status-panel {
+  text-align: center;
+}
+
+.denied-panel h1,
+.auth-panel h1 {
+  margin: 0 0 12px;
+  font-size: 2rem;
+}
+
+.auth-copy,
+.status-panel p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--accent-strong);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.primary-button,
+.secondary-button {
+  min-height: 44px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0 18px;
+  font-weight: 800;
+  transition:
+    background 140ms ease,
+    border-color 140ms ease,
+    transform 140ms ease;
+}
+
+.primary-button {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.primary-button:hover:not(:disabled) {
+  background: var(--accent-strong);
+  transform: translateY(-1px);
+}
+
+.secondary-button {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--text);
+}
+
+.secondary-button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.wide-button {
+  width: 100%;
+  margin-top: 18px;
+}
+
+.form-error,
+.app-alert {
+  border: 1px solid #f1b3ad;
+  border-radius: 8px;
+  background: #fff1f0;
+  color: var(--negative);
+  padding: 12px 14px;
+}
+
+.form-error {
+  margin: 16px 0 0;
+}
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  margin: 0 auto 16px;
+  border: 4px solid var(--surface-muted);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 800ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+  padding: 24px 18px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.18rem;
+  font-weight: 900;
+}
+
+.brand-mark {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.nav-list {
+  display: grid;
+  gap: 6px;
+}
+
+.nav-link {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+  color: var(--muted);
+  font-weight: 750;
+  padding: 0 12px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.app-main {
+  min-width: 0;
+}
+
+.topbar {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(245, 247, 246, 0.86);
+  backdrop-filter: blur(12px);
+  padding: 14px 32px;
+}
+
+.user-chip {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  padding: 9px 13px;
+}
+
+.user-chip span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-dot {
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--positive);
+}
+
+.app-alert {
+  margin: 20px 32px 0;
+}
+
+.content {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  padding: 36px 32px 56px;
+}
+
+.page-header {
+  max-width: 720px;
+  margin-bottom: 28px;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 1.05;
+}
+
+.page-header p:not(.eyebrow) {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.metric-grid,
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.metric-card,
+.account-card,
+.panel,
+.table-panel,
+.net-worth-panel,
+.assistant-panel,
+.settings-panel {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 12px 32px rgba(23, 33, 31, 0.05);
+}
+
+.metric-card {
+  min-height: 154px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px;
+}
+
+.metric-card p,
+.metric-card span,
+.account-card span,
+.mini-account span,
+.stack-list span,
+.panel-heading span {
+  color: var(--muted);
+}
+
+.metric-card p {
+  margin: 0;
+  font-weight: 800;
+}
+
+.metric-card strong {
+  display: block;
+  margin: 16px 0 8px;
+  font-size: 2rem;
+}
+
+.metric-card.positive {
+  background: linear-gradient(180deg, var(--positive-soft), var(--surface));
+}
+
+.metric-card.warning {
+  background: linear-gradient(180deg, var(--warning-soft), var(--surface));
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.panel {
+  padding: 20px;
+}
+
+.wide-panel {
+  grid-column: 1 / -1;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.panel-heading h2,
+.assistant-panel h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.stack-list,
+.question-list {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.stack-list li {
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+
+.stack-list li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.stack-list li div {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.stack-list strong,
+.stack-list span {
+  overflow-wrap: anywhere;
+}
+
+.positive {
+  color: var(--positive);
+}
+
+.negative {
+  color: var(--negative);
+}
+
+.account-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mini-account {
+  min-height: 112px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-muted);
+  padding: 14px;
+}
+
+.mini-account strong {
+  display: block;
+  margin: 12px 0 6px;
+  font-size: 1.2rem;
+}
+
+.mini-account p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.account-card {
+  min-height: 190px;
+  padding: 20px;
+}
+
+.account-card h2 {
+  margin: 12px 0;
+  font-size: 1.08rem;
+}
+
+.account-card strong {
+  display: block;
+  font-size: 1.8rem;
+}
+
+.account-card p {
+  margin: 16px 0 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.table-panel {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--line);
+  padding: 16px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+th {
+  color: var(--muted);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+}
+
+tr:last-child td {
+  border-bottom: 0;
+}
+
+td:last-child,
+th:last-child {
+  text-align: right;
+}
+
+.net-worth-panel {
+  max-width: 680px;
+  padding: 8px;
+}
+
+.net-worth-row,
+.settings-panel dl div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border-bottom: 1px solid var(--line);
+  padding: 18px;
+}
+
+.net-worth-row:last-child,
+.settings-panel dl div:last-child {
+  border-bottom: 0;
+}
+
+.net-worth-row span,
+.settings-panel dt {
+  color: var(--muted);
+  font-weight: 750;
+}
+
+.net-worth-row strong {
+  font-size: 1.4rem;
+}
+
+.assistant-panel,
+.settings-panel {
+  max-width: 760px;
+  padding: 24px;
+}
+
+.assistant-panel p {
+  margin: 0 0 22px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.chat-input-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.assistant-panel input {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-muted);
+  color: var(--muted);
+  padding: 0 14px;
+}
+
+.assistant-panel h2 {
+  margin: 24px 0 12px;
+}
+
+.question-list li {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-muted);
+  padding: 12px 14px;
+}
+
+.settings-panel dl {
+  margin: 0 0 24px;
+}
+
+.settings-panel dt,
+.settings-panel dd {
+  margin: 0;
+}
+
+.settings-panel dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+@media (max-width: 980px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .nav-link {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .metric-grid,
+  .card-grid,
+  .account-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .topbar {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 14px 18px;
+  }
+
+  .content {
+    padding: 28px 18px 44px;
+  }
+
+  .nav-list,
+  .metric-grid,
+  .card-grid,
+  .dashboard-grid,
+  .account-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-heading,
+  .net-worth-row,
+  .settings-panel dl div {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .settings-panel dd {
+    text-align: left;
+  }
+
+  .auth-panel,
+  .status-panel {
+    padding: 24px;
+  }
+}
